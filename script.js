@@ -1,20 +1,17 @@
-const o = new Object()
-o.firstName = "Juan"
-o.lastName = "Cortés"
-o.isTeaching = true
-o.greet = function(){
-    console.log('Hola Mundo')
+function updateCLock(){
+    const now = new Date();
+    let hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    const timeString = 
+        String(hours).padStart(2, '0') + ':' +
+        String(minutes).padStart(2, '0') + ':' +
+        String(seconds).padStart(2, '0') ;
+    document.getElementById('time').textContent = timeString;
+    document.getElementById('ampm').textContent = ampm;
 }
-
-console.log(o.firstName)
-
-const nombre = document.getElementById('nombre')
-const boton = document.getElementById('btn')
-const resultado = document.getElementById('resultado')
-const color = document.getElementById('color')
-
-boton.addEventListener('click', function(){
-    let valor = nombre.value;
-    let colorValor = color.value;
-    resultado.textContent = 'Hola '+ valor + ' tu color favorito es ' + colorValor;
-})
+updateCLock();
+setInterval(updateCLock, 1000);
